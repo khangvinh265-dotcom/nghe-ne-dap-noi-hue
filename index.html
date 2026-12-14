@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nghề Nề Đắp Nổi Xứ Huế — Tinh Hoa Mỹ Thuật Cố Đô</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg-deep: #071918;
+    --bg-jade: #0d2b29;
+    --bg-card: rgba(12, 39, 37, 0.72);
+    --bg-card-solid: #0f302d;
+    --jade: #1eb4a2;
+    --jade-glow: #38e4ce;
+    --gold: #d4af37;
+    --gold-light: #f6e09a;
+    --gold-dim: rgba(212, 175, 55, 0.28);
+    --ivory: #f9f5eb;
+    --ivory-soft: rgba(249, 245, 235, 0.78);
+    --vermilion: #a42428;
+    --border-gold: rgba(212, 175, 55, 0.35);
+    --border-jade: rgba(45, 212, 191, 0.28);
+    --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-silk: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 0%, #113834 0%, #071918 65%, #040f0f 100%);
+    color: var(--ivory);
+    font-family: var(--font-sans);
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Ambient Gold Dust Canvas */
+  #particles {
+    position: fixed; inset: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.85;
+  }
+
+  /* Subtle Silk Grain Overlay */
+  .grain {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 3;
+    opacity: 0.04;
+    background-image: radial-gradient(rgba(255,255,255,0.45) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  /* Top Gold Progress Bar */
+  .progress-track {
+    position: fixed; top: 0; left: 0; right: 0; height: 4px;
+    background: rgba(255,255,255,0.08);
+    z-index: 50;
+  }
+  .progress-fill {
+    height: 100%; width: 9%;
+    background: linear-gradient(90deg, var(--jade), var(--gold), var(--gold-light));
+    box-shadow: 0 0 14px rgba(212,175,55,0.85);
+    transition: width 0.65s var(--ease-spring);
+  }
+
+  /* Deck Stage */
+  #deck {
+    position: fixed; inset: 0;
+    perspective: 1800px;
+    z-index: 5;
+  }
+
+  .slide {
+    position: absolute; inset: 0;
+    padding: clamp(24px, 3.2vw, 52px) clamp(28px, 4.5vw, 76px) clamp(68px, 6.5vh, 92px);
+    display: flex; flex-direction: column; justify-content: center;
+    opacity: 0; pointer-events: none; visibility: hidden;
+    will-change: transform, opacity, filter;
+    transition:
+      opacity 0.75s var(--ease-spring),
+      transform 0.85s var(--ease-spring),
+      filter 0.75s var(--ease-spring);
+  }
+
+  /* Transition Modes */
+  body[data-transition="morph"] .slide { transform: scale(0.93) translateY(28px) rotateX(3deg); filter: blur(8px); }
+  body[data-transition="morph"] .slide.prev { transform: scale(1.06) translateY(-22px) rotateX(-2deg); filter: blur(8px); }
+
+  body[data-transition="silk"] .slide { transform: translateX(9vw); filter: blur(2px); }
+  body[data-transition="silk"] .slide.prev { transform: translateX(-9vw); filter: blur(2px); }
+
+  body[data-transition="cinema"] .slide { transform: scale(1.04); filter: blur(10px); }
+  body[data-transition="cinema"] .slide.prev { transform: scale(0.97); filter: blur(10px); }
+
+  .slide.active {
+    opacity: 1; pointer-events: auto; visibility: visible;
+    transform: none !important; filter: none !important;
+    z-index: 10;
+  }
+
+  /* Staggered Reveal Children */
+  .slide [data-anim] {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.72s var(--ease-spring), transform 0.78s var(--ease-spring);
+    transition-delay: calc(var(--d, 0) * 95ms);
+  }
+  .slide.active [data-anim] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Background Full-bleed Photo with Ken Burns */
+  .slide-bg {
+    position: absolute; inset: 0; z-index: -2; overflow: hidden;
+  }
+  .slide-bg img {
+    width: 100%; height: 100%; object-fit: cover;
+    transform: scale(1.06);
+    transition: transform 14s linear;
+    filter: brightness(0.42) saturate(1.12);
+  }
+  .slide.active .slide-bg img {
+    transform: scale(1.16) translate(-1.2%, -0.8%);
+  }
+  .slide-bg::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(120deg, rgba(6,24,23,0.92) 0%, rgba(7,25,24,0.72) 55%, rgba(7,25,24,0.88) 100%);
+  }
+
+  /* Decorative Imperial Corner Frame */
+  .imperial-frame {
+    position: absolute; inset: 18px;
+    border: 1px solid rgba(212, 175, 55, 0.22);
+    border-radius: 18px;
+    pointer-events: none; z-index: 1;
+  }
+  .imperial-frame::before, .imperial-frame::after {
+    content: ""; position: absolute; width: 22px; height: 22px;
+    border-color: var(--gold); border-style: solid;
+  }
+  .imperial-frame::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; border-radius: 18px 0 0 0; }
+  .imperial-frame::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; border-radius: 0 0 18px 0; }
+
+  /* Common Typography & Badges */
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 7px 16px; border-radius: 999px;
+    background: rgba(212, 175, 55, 0.14);
+    border: 1px solid rgba(212, 175, 55, 0.48);
+    color: var(--gold-light);
+    font-size: clamp(11px, 0.85vw, 13px);
+    font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+    width: fit-content;
+    backdrop-filter: blur(8px);
+  }
+  .eyebrow .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--gold); box-shadow: 0 0 10px var(--gold);
+  }
+
+  .seal-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 6px 16px; border-radius: 6px;
+    background: linear-gradient(135deg, #b8292e, #84181c);
+    border: 1px solid rgba(246, 224, 154, 0.55);
+    color: var(--gold-light);
+    font-family: var(--font-display); font-weight: 700;
+    letter-spacing: 0.22em; font-size: 14px;
+    box-shadow: 0 6px 20px rgba(164, 36, 40, 0.45);
+  }
+
+  h1, h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: 0.02em;
+  }
+
+  .gold-text {
+    background: linear-gradient(135deg, #fff4cc 0%, #e5c158 45%, #d4af37 72%, #f8e7a8 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  .jade-text {
+    background: linear-gradient(135deg, #9cf7ea 0%, #2dd4bf 55%, #18a594 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  .gold-rule {
+    height: 2px; width: 0;
+    background: linear-gradient(90deg, var(--gold), var(--jade), transparent);
+    margin: 14px 0 20px;
+    transition: width 1s var(--ease-spring) 0.25s;
+  }
+  .slide.active .gold-rule { width: min(260px, 45%); }
+
+  .lead {
+    font-size: clamp(15px, 1.32vw, 20px);
+    line-height: 1.65;
+    color: var(--ivory-soft);
+    font-weight: 300;
+  }
+
+  /* Glass Card */
+  .glass {
+    background: linear-gradient(145deg, rgba(16, 49, 46, 0.78), rgba(8, 26, 25, 0.86));
+    border: 1px solid var(--border-gold);
+    border-radius: 20px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  /* Clickable Zoomable Photo Frame */
+  .photo-frame {
+    position: relative; overflow: hidden; border-radius: 20px;
+    border: 1px solid var(--border-gold);
+    box-shadow: 0 22px 54px rgba(0,0,0,0.5);
+    cursor: zoom-in;
+    background: #061514;
+  }
+  .photo-frame img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.8s var(--ease-spring), filter 0.5s ease;
+  }
+  .photo-frame:hover img { transform: scale(1.06); filter: brightness(1.06); }
+  .photo-caption {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 26px 18px 14px;
+    background: linear-gradient(transparent, rgba(5, 19, 18, 0.92));
+    font-size: 13px; color: var(--gold-light);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .photo-caption .zoom-hint {
+    font-size: 11px; opacity: 0.75; padding: 3px 9px;
+    border-radius: 99px; border: 1px solid rgba(246,224,154,0.35);
+    background: rgba(0,0,0,0.35);
+  }
+
+  /* 3D Tilt Cards */
+  .tilt-card {
+    transform-style: preserve-3d;
+    transition: transform 0.25s ease-out, box-shadow 0.35s ease, border-color 0.35s ease;
+    position: relative; overflow: hidden;
+  }
+  .tilt-card::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(246,224,154,0.16), transparent 55%);
+    opacity: 0; transition: opacity 0.3s ease; pointer-events: none; z-index: 3;
+  }
+  .tilt-card:hover::before { opacity: 1; }
+  .tilt-card:hover {
+    border-color: rgba(246, 224, 154, 0.72);
+    box-shadow: 0 26px 60px rgba(0,0,0,0.55), 0 0 28px rgba(212,175,55,0.16);
+  }
+
+  /* ================= SLIDE 1: HERO ================= */
+  .s1-wrap {
+    position: relative; z-index: 2;
+    max-width: 1180px; margin: 0 auto; text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 18px;
+  }
+  .s1-title {
+    font-size: clamp(48px, 6.8vw, 108px);
+    letter-spacing: 0.06em;
+    text-shadow: 0 12px 40px rgba(0,0,0,0.55);
+  }
+  .s1-sub {
+    display: flex; align-items: center; gap: 22px;
+    font-size: clamp(14px, 1.35vw, 20px);
+    letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--jade-glow); font-weight: 500;
+  }
+  .s1-sub span.sep { width: 52px; height: 1px; background: var(--gold); opacity: 0.75; }
+  .s1-cta {
+    margin-top: 14px;
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 15px 34px; border-radius: 999px;
+    background: linear-gradient(135deg, var(--gold), #b58c24);
+    color: #081918; font-weight: 700; font-size: 15px; letter-spacing: 0.08em;
+    border: none; cursor: pointer;
+    box-shadow: 0 12px 34px rgba(212,175,55,0.4);
+    transition: transform 0.3s var(--ease-spring), box-shadow 0.3s ease;
+  }
+  .s1-cta:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 18px 44px rgba(212,175,55,0.6); }
+
+  /* ================= SLIDE 2: TOC ================= */
+  .grid-2 {
+    display: grid; grid-template-columns: 0.92fr 1.15fr; gap: clamp(24px, 3.5vw, 56px);
+    align-items: center; height: 100%; max-height: 82vh;
+  }
+  .toc-list { display: grid; gap: 8px; margin-top: 4px; }
+  .toc-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 10px 16px; border-radius: 12px;
+    background: rgba(16, 48, 45, 0.58);
+    border: 1px solid rgba(212,175,55,0.2);
+    cursor: pointer; text-align: left; color: var(--ivory);
+    transition: all 0.32s var(--ease-spring);
+  }
+  .toc-item:hover {
+    transform: translateX(10px);
+    background: rgba(28, 86, 80, 0.72);
+    border-color: var(--gold);
+    box-shadow: 0 8px 26px rgba(0,0,0,0.35);
+  }
+  .toc-num {
+    font-family: var(--font-display); font-size: 20px; font-weight: 700;
+    color: var(--gold-light); min-width: 30px;
+  }
+  .toc-label { font-size: clamp(14px, 1.15vw, 17px); font-weight: 500; flex: 1; }
+  .toc-arrow { color: var(--jade-glow); opacity: 0.6; transition: transform 0.3s; }
+  .toc-item:hover .toc-arrow { transform: translateX(5px); opacity: 1; }
+
+  /* ================= SLIDE 3: OVERVIEW ================= */
+  .stats-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px;
+  }
+  .stat-box {
+    padding: 18px 16px; border-radius: 16px;
+    background: rgba(14, 44, 41, 0.72);
+    border: 1px solid var(--border-gold);
+    text-align: center;
+  }
+  .stat-val {
+    font-family: var(--font-display); font-size: clamp(28px, 3vw, 44px);
+    font-weight: 700; color: var(--gold-light); line-height: 1;
+  }
+  .stat-lbl { font-size: 12.5px; color: var(--ivory-soft); margin-top: 6px; }
+
+  /* ================= SLIDE 4: HISTORY TIMELINE ================= */
+  .timeline {
+    position: relative; padding-left: 28px; display: grid; gap: 18px; margin-top: 12px;
+  }
+  .timeline::before {
+    content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px;
+    background: linear-gradient(180deg, var(--gold), var(--jade));
+  }
+  .tl-item {
+    position: relative; padding: 14px 18px; border-radius: 14px;
+    background: rgba(14, 44, 41, 0.65); border: 1px solid rgba(212,175,55,0.22);
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .tl-item:hover { border-color: var(--gold); transform: translateX(6px); }
+  .tl-item::before {
+    content: ""; position: absolute; left: -27px; top: 20px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--gold); box-shadow: 0 0 12px var(--gold);
+  }
+  .tl-year { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: var(--gold-light); text-transform: uppercase; }
+  .tl-text { font-size: clamp(13.5px, 1.05vw, 15.5px); color: var(--ivory-soft); margin-top: 4px; line-height: 1.5; }
+
+  /* ================= SLIDE 5: ART GALLERY ================= */
+  .art-grid {
+    display: grid; grid-template-columns: 1fr 1.25fr; gap: 32px; align-items: center;
+  }
+  .art-tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 22px; }
+  .art-tag {
+    padding: 8px 15px; border-radius: 999px;
+    background: rgba(30, 180, 162, 0.14); border: 1px solid var(--border-jade);
+    color: var(--jade-glow); font-size: 13px; font-weight: 500;
+  }
+  .macro-mosaic {
+    display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: 220px 220px; gap: 14px;
+  }
+  .macro-mosaic .photo-frame:first-child { grid-row: span 2; }
+
+  /* ================= SLIDE 6: 3 MONUMENTS ================= */
+  .monuments-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 22px;
+  }
+  .mon-card {
+    border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;
+    background: linear-gradient(160deg, rgba(16, 48, 45, 0.86), rgba(7, 23, 22, 0.94));
+    border: 1px solid var(--border-gold);
+  }
+  .mon-img { height: clamp(190px, 26vh, 270px); overflow: hidden; cursor: zoom-in; position: relative; }
+  .mon-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease-spring); }
+  .mon-card:hover .mon-img img { transform: scale(1.08); }
+  .mon-body { padding: 20px 22px 24px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  .mon-tag { font-size: 11px; letter-spacing: 0.14em; color: var(--jade-glow); text-transform: uppercase; font-weight: 600; }
+  .mon-title { font-family: var(--font-display); font-size: clamp(22px, 1.9vw, 28px); color: var(--gold-light); }
+  .mon-desc { font-size: 14px; line-height: 1.58; color: var(--ivory-soft); }
+
+  /* ================= SLIDE 7: MORTAR TABLE ================= */
+  .mortar-grid {
+    display: grid; grid-template-columns: 1.32fr 0.88fr; gap: 32px; align-items: center;
+  }
+  .ing-list { display: grid; gap: 10px; margin-top: 12px; }
+  .ing-row {
+    display: grid; grid-template-columns: 1.05fr 1.25fr 80px; align-items: center; gap: 14px;
+    padding: 13px 18px; border-radius: 14px;
+    background: rgba(14, 44, 41, 0.68);
+    border: 1px solid rgba(212,175,55,0.2);
+    cursor: pointer; transition: all 0.3s var(--ease-spring);
+  }
+  .ing-row:hover, .ing-row.selected {
+    background: rgba(24, 72, 67, 0.88);
+    border-color: var(--gold);
+    transform: translateX(8px);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+  }
+  .ing-name { font-weight: 600; color: var(--gold-light); font-size: 15px; display: flex; align-items: center; gap: 10px; }
+  .ing-role { font-size: 14px; color: var(--ivory-soft); }
+  .ing-bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,0.1); overflow: hidden; }
+  .ing-bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--jade), var(--gold)); border-radius: 99px; }
+
+  /* ================= SLIDE 8: 5-STEP PROCESS ================= */
+  .steps-track {
+    position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;
+    margin-top: 26px;
+  }
+  .step-card {
+    padding: 22px 18px; border-radius: 18px;
+    background: rgba(12, 39, 37, 0.78);
+    border: 1px solid rgba(212,175,55,0.26);
+    cursor: pointer; transition: all 0.38s var(--ease-spring);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .step-card:hover, .step-card.active-step {
+    transform: translateY(-10px);
+    background: linear-gradient(160deg, rgba(24, 76, 70, 0.92), rgba(10, 31, 29, 0.95));
+    border-color: var(--gold);
+    box-shadow: 0 22px 46px rgba(0,0,0,0.48), 0 0 24px rgba(212,175,55,0.2);
+  }
+  .step-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 42px; height: 42px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--gold), #a88020);
+    color: #071918; font-weight: 800; font-size: 16px;
+  }
+  .step-title { font-family: var(--font-display); font-size: 24px; color: var(--gold-light); }
+  .step-desc { font-size: 13.5px; line-height: 1.55; color: var(--ivory-soft); }
+  .step-detail-panel {
+    margin-top: 22px; padding: 18px 24px; border-radius: 16px;
+    background: rgba(10, 34, 32, 0.86);
+    border: 1px solid var(--border-jade);
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  }
+
+  /* ================= SLIDE 10: CINEMA VIDEO ================= */
+  .cinema-shell {
+    max-width: 1120px; width: 100%; margin: 0 auto;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .video-frame {
+    width: 100%; max-height: 60vh; aspect-ratio: 16 / 9;
+    border-radius: 20px; overflow: hidden;
+    border: 2px solid var(--gold);
+    box-shadow: 0 24px 70px rgba(0,0,0,0.75), 0 0 46px rgba(212,175,55,0.22);
+    background: #000; position: relative;
+  }
+  .video-frame video { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+  /* ================= PRESENTER HUD ================= */
+  .hud {
+    position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+    z-index: 60;
+    display: flex; align-items: center; flex-wrap: nowrap; gap: 4px;
+    padding: 6px 12px; border-radius: 999px;
+    background: rgba(7, 25, 24, 0.86);
+    border: 1px solid rgba(212, 175, 55, 0.38);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 12px 34px rgba(0,0,0,0.55);
+    white-space: nowrap;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  .hud-btn {
+    background: transparent; border: 1px solid transparent;
+    color: var(--ivory); padding: 6px 10px; border-radius: 999px;
+    font-family: var(--font-sans); font-size: 12px; font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    transition: all 0.2s ease;
+  }
+  .hud-btn:hover, .hud-btn.on {
+    background: rgba(212, 175, 55, 0.18);
+    border-color: rgba(212, 175, 55, 0.55);
+    color: var(--gold-light);
+  }
+  .hud-counter {
+    font-variant-numeric: tabular-nums;
+    font-size: 12.5px; font-weight: 600; color: var(--gold-light);
+    padding: 0 6px; white-space: nowrap;
+  }
+  .hud-sep { width: 1px; height: 18px; background: rgba(255,255,255,0.15); margin: 0 2px; }
+
+  /* Slide Overview Grid Modal */
+  .overlay-modal {
+    position: fixed; inset: 0; z-index: 80;
+    background: rgba(4, 15, 14, 0.92); backdrop-filter: blur(18px);
+    display: none; flex-direction: column; padding: 34px 48px;
+    overflow-y: auto;
+  }
+  .overlay-modal.open { display: flex; }
+  .grid-thumbs {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 18px; margin-top: 24px;
+  }
+  .thumb-card {
+    padding: 18px; border-radius: 16px; cursor: pointer;
+    background: rgba(14, 44, 41, 0.78);
+    border: 1px solid rgba(212,175,55,0.28);
+    transition: all 0.25s var(--ease-spring);
+  }
+  .thumb-card:hover, .thumb-card.current {
+    border-color: var(--gold); transform: translateY(-4px);
+    background: rgba(24, 72, 67, 0.9);
+  }
+
+  /* Speaker Notes Drawer */
+  .notes-drawer {
+    position: fixed; right: 20px; bottom: 76px; width: min(440px, 90vw);
+    z-index: 70; padding: 20px 22px; border-radius: 18px;
+    background: rgba(7, 25, 24, 0.94); border: 1px solid var(--gold);
+    backdrop-filter: blur(16px); box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+    display: none;
+  }
+  .notes-drawer.open { display: block; }
+  .notes-drawer h4 { color: var(--gold-light); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 8px; }
+  .notes-drawer p { font-size: 14px; line-height: 1.65; color: var(--ivory-soft); }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 95;
+    background: rgba(3, 12, 11, 0.94); backdrop-filter: blur(14px);
+    display: none; align-items: center; justify-content: center; flex-direction: column; gap: 14px;
+    padding: 30px; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 92vw; max-height: 82vh; border-radius: 14px;
+    border: 1px solid var(--gold); box-shadow: 0 25px 80px rgba(0,0,0,0.85);
+  }
+  .lightbox .lb-cap { color: var(--gold-light); font-size: 15px; }
+
+  /* Laser Pointer */
+  #laser {
+    position: fixed; width: 16px; height: 16px; border-radius: 50%;
+    background: radial-gradient(circle, #fff 0%, #ff3b30 45%, rgba(255,59,48,0) 75%);
+    box-shadow: 0 0 22px 6px rgba(255, 59, 48, 0.78);
+    pointer-events: none; z-index: 120;
+    transform: translate(-50%, -50%);
+    display: none;
+  }
+  body.laser-on { cursor: none; }
+  body.laser-on #laser { display: block; }
+
+  @media (max-width: 960px) {
+    .grid-2, .art-grid, .mortar-grid, .monuments-grid, .steps-track { grid-template-columns: 1fr; }
+    .macro-mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: 160px; }
+    .macro-mosaic .photo-frame:first-child { grid-row: span 1; }
+    .hud-hide-sm { display: none; }
+  }
+</style>
+</head>
+<body data-transition="morph">
+
+<canvas id="particles"></canvas>
+<div class="grain"></div>
+<div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+<div id="laser"></div>
+
+<main id="deck">
+
+  <!-- ==================== SLIDE 1: HERO ==================== -->
+  <section class="slide active" data-title="Trang bìa · Nề Đắp Nổi Xứ Huế" data-note="Chào mừng quý thầy cô và các bạn. Hôm nay chúng ta cùng khám phá Nghề Nề Đắp Nổi Xứ Huế — một tinh hoa mỹ thuật cung đình bền đẹp hàng trăm năm của Cố đô.">
+    <div class="slide-bg"><img src="assets/01_dien_thai_hoa_hue.jpg" alt="Điện Thái Hòa Huế" /></div>
+    <div class="imperial-frame"></div>
+    <div class="s1-wrap">
+      <div class="seal-badge" data-anim style="--d:0">HUẾ · DI SẢN VĂN HÓA</div>
+      <h1 class="s1-title gold-text" data-anim style="--d:1">NỀ ĐẮP NỔI XỨ HUẾ</h1>
+      <div class="s1-sub" data-anim style="--d:2">
+        <span class="sep"></span>
+        <span>TINH HOA MỸ THUẬT CỐ ĐÔ</span>
+        <span class="sep"></span>
+      </div>
+      <p class="lead" style="max-width: 760px; margin-top: 6px;" data-anim style="--d:3">
+        Từ vữa vôi cổ và mảnh sành sứ rực rỡ, đôi tay nghệ nhân triều Nguyễn đã thổi hồn lên mái ngói, ô hộc và cung điện Huế suốt hơn hai thế kỷ.
+      </p>
+      <button class="s1-cta" onclick="go(1)" data-anim style="--d:4">
+        BẮT ĐẦU TRÌNH CHIẾU <span>→</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: INTERACTIVE TOC ==================== -->
+  <section class="slide" data-title="Mục lục · 7 Chặng Khám Phá" data-note="Bài trình bày gồm 7 phần chính, từ tổng quan, lịch sử Nề ngõa tượng cục, nghệ thuật khảm sứ, di tích tiêu biểu, bí quyết vữa vôi cổ, quy trình 5 bước cho đến phần bảo tồn và video trực quan.">
+    <div class="imperial-frame"></div>
+    <div class="grid-2">
+      <div class="photo-frame" style="height: 100%; max-height: 76vh;" data-anim style="--d:0" onclick="openLightbox('assets/03_thai_binh_lau_kham_su.jpg','Thái Bình Lâu — Tuyệt tác nề đắp nổi & khảm sành sứ Đại Nội Huế')">
+        <img src="assets/03_thai_binh_lau_kham_su.jpg" alt="Thái Bình Lâu Huế" />
+        <div class="photo-caption">
+          <span>Thái Bình Lâu · Đại Nội Huế</span>
+          <span class="zoom-hint">🔍 Phóng to</span>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow" data-anim style="--d:0"><span class="dot"></span> Hành trình di sản</div>
+        <h2 class="gold-text" style="font-size: clamp(38px, 4.2vw, 62px); margin-top: 12px;" data-anim style="--d:1">Mục Lục Trình Chiếu</h2>
+        <div class="gold-rule"></div>
+        <div class="toc-list">
+          <button class="toc-item" onclick="go(2)" data-anim style="--d:1"><span class="toc-num">01</span><span class="toc-label">Tổng quan nghề nề đắp nổi</span><span class="toc-arrow">→</span></button>
+          <button class="toc-item" onclick="go(3)" data-anim style="--d:2"><span class="toc-num">02</span><span class="toc-label">Lịch sử Nề ngõa tượng cục</span><span class="toc-arrow">→</span></button>
+          <button class="toc-item" onclick="go(4)" data-anim style="--d:2"><span class="toc-num">03</span><span class="toc-label">Nghệ thuật đắp nổi &amp; khảm sứ</span><span class="toc-arrow">→</span></button>
+          <button class="toc-item" onclick="go(5)" data-anim style="--d:3"><span class="toc-num">04</span><span class="toc-label">Di tích tiêu biểu tại Cố đô</span><span class="toc-arrow">→</span></button>
+          <button class="toc-item" onclick="go(6)" data-anim style="--d:3"><span class="toc-num">05</span><span class="toc-label">Bí quyết vữa vôi cổ</span><span class="toc-arrow">→</span></button>
+          <button class="toc-item" onclick="go(7)" data-anim style="--d:4"><span class="toc-num">06</span><span class="toc-label">Quy trình chế tác 5 bước</span><span class="toc-arrow">→</span></button>
+          <button class="toc-item" onclick="go(8)" data-anim style="--d:4"><span class="toc-num">07</span><span class="toc-label">Bảo tồn &amp; Video giới thiệu</span><span class="toc-arrow">→</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: OVERVIEW ==================== -->
+  <section class="slide" data-title="01 · Tổng Quan Nghề Nề Đắp Nổi" data-note="Nhấn mạnh hai chất liệu cốt lõi: vữa vôi cổ truyền kết hợp mảnh sành sứ, giúp các phù điêu cung đình chống chọi nắng mưa khắc nghiệt xứ Huế hàng trăm năm.">
+    <div class="slide-bg"><img src="assets/02_mai_phu_dieu_dai_noi.jpg" alt="Mái phù điêu Đại Nội" /></div>
+    <div class="imperial-frame"></div>
+    <div class="grid-2">
+      <div>
+        <div class="eyebrow" data-anim style="--d:0"><span class="dot"></span> 01 · Tổng quan</div>
+        <h2 class="gold-text" style="font-size: clamp(38px, 4.4vw, 66px); margin-top: 14px;" data-anim style="--d:1">Linh Hồn Thẩm Mỹ<br/>Kiến Trúc Cố Đô</h2>
+        <div class="gold-rule"></div>
+        <p class="lead" data-anim style="--d:2">
+          Di sản kỹ thuật và nghệ thuật tạo hình độc đáo của Cố đô Huế. Từ <strong style="color:var(--gold-light)">vữa vôi cổ</strong> và <strong style="color:var(--jade-glow)">mảnh sành sứ</strong>, nghệ nhân thổi hồn lên mái ngói, ô hộc cung đình bền đẹp hàng trăm năm.
+        </p>
+        <div class="stats-row" data-anim style="--d:3">
+          <div class="stat-box">
+            <div class="stat-val" data-count="200" data-suffix="+">200+</div>
+            <div class="stat-lbl">Năm bền đẹp giữa mưa nắng Huế</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" data-count="143" data-suffix="">143</div>
+            <div class="stat-lbl">Năm hưng thịnh thời Nguyễn</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" data-count="6" data-suffix="">6</div>
+            <div class="stat-lbl">Nguyên liệu vữa cổ bí truyền</div>
+          </div>
+        </div>
+      </div>
+      <div class="photo-frame tilt-card" style="height: clamp(320px, 60vh, 560px);" data-anim style="--d:2" onclick="openLightbox('assets/02_mai_phu_dieu_dai_noi.jpg','Mái phù điêu rồng phượng & ô hộc trang trí tại Đại Nội Huế')">
+        <img src="assets/02_mai_phu_dieu_dai_noi.jpg" alt="Mái phù điêu Đại Nội Huế" />
+        <div class="photo-caption">
+          <span>Phù điêu mái ngói hoàng cung Huế</span>
+          <span class="zoom-hint">🔍 Xem chi tiết</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: HISTORY ==================== -->
+  <section class="slide" data-title="02 · Lịch Sử Nề Ngõa Tượng Cục" data-note="Giải thích từ nguyên: Nề là xây tô, Ngõa là ngói. Triều Nguyễn đã lập Nề ngõa tượng cục quy tụ tinh hoa nghệ nhân cả nước về Xóm Ngõa Tượng.">
+    <div class="imperial-frame"></div>
+    <div class="grid-2">
+      <div>
+        <div class="eyebrow" data-anim style="--d:0"><span class="dot"></span> 02 · Lịch sử hình thành</div>
+        <h2 class="gold-text" style="font-size: clamp(36px, 4vw, 58px); margin-top: 12px;" data-anim style="--d:1">Nề Ngõa Tượng Cục</h2>
+        <div class="gold-rule"></div>
+        <p class="lead" style="font-size: clamp(14.5px, 1.15vw, 17px);" data-anim style="--d:1">
+          <strong style="color:var(--gold-light)">"Nề"</strong> là xây tô, <strong style="color:var(--jade-glow)">"ngõa"</strong> là ngói — nghề hoàn thiện kiến trúc cổ cung đình và dân gian xứ Huế.
+        </p>
+        <div class="timeline">
+          <div class="tl-item" data-anim style="--d:2">
+            <div class="tl-year">1802 – 1945 · Triều Nguyễn</div>
+            <div class="tl-text">Triều đình lập <strong>Nề ngõa tượng cục</strong> tại Xóm Ngõa Tượng, tuyển chọn nghệ nhân giỏi nhất xây dựng Kinh thành, cung điện và lăng tẩm.</div>
+          </div>
+          <div class="tl-item" data-anim style="--d:3">
+            <div class="tl-year">Đỉnh cao mỹ thuật</div>
+            <div class="tl-text">Phát triển rực rỡ nghệ thuật đắp nổi phù điêu kết hợp khảm sành sứ màu, đạt tới đỉnh cao tại Điện Thái Hòa, Kiến Trung, Lăng Khải Định.</div>
+          </div>
+          <div class="tl-item" data-anim style="--d:4">
+            <div class="tl-year">1993 – Nay · Di sản UNESCO</div>
+            <div class="tl-text">Quần thể Di tích Cố đô Huế được UNESCO vinh danh; nghề nề đắp nổi tiếp tục giữ vai trò trụ cột trong công cuộc trùng tu di sản.</div>
+          </div>
+        </div>
+      </div>
+      <div style="display: grid; gap: 16px;">
+        <div class="photo-frame tilt-card" style="height: 35vh;" data-anim style="--d:2" onclick="openLightbox('assets/07_ngo_mon_hue.jpg','Ngọ Môn Huế — Công trình biểu tượng của Kinh thành triều Nguyễn')">
+          <img src="assets/07_ngo_mon_hue.jpg" alt="Ngọ Môn Huế" />
+          <div class="photo-caption"><span>Ngọ Môn · Kinh thành Huế</span><span class="zoom-hint">🔍 Phóng to</span></div>
+        </div>
+        <div class="photo-frame tilt-card" style="height: 35vh;" data-anim style="--d:3" onclick="openLightbox('assets/08_dien_kien_trung_01.jpg','Điện Kiến Trung — Công trình cung đình phục dựng bằng kỹ thuật nề đắp nổi cổ')">
+          <img src="assets/08_dien_kien_trung_01.jpg" alt="Điện Kiến Trung Huế" />
+          <div class="photo-caption"><span>Điện Kiến Trung · Phục dựng tinh xảo</span><span class="zoom-hint">🔍 Phóng to</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: ART & MOSAIC ==================== -->
+  <section class="slide" data-title="03 · Nghệ Thuật Đắp Nổi & Khảm Sứ" data-note="Bấm vào từng bức ảnh bên phải để phóng to cho cả lớp xem cận cảnh từng mảnh sành sứ được cắt mài và ấn vào vữa ẩm.">
+    <div class="imperial-frame"></div>
+    <div class="art-grid">
+      <div>
+        <div class="eyebrow" data-anim style="--d:0"><span class="dot"></span> 03 · Ngôn ngữ tạo hình</div>
+        <h2 class="gold-text" style="font-size: clamp(36px, 4vw, 58px); margin-top: 12px;" data-anim style="--d:1">Đắp Nổi &amp; Khảm Sành Sứ</h2>
+        <div class="gold-rule"></div>
+        <p class="lead" data-anim style="--d:2">
+          Nghệ nhân đắp nổi trực tiếp trên lớp vữa còn ẩm theo đề tài <strong>Tứ linh</strong>, <strong>Tứ quý</strong> và bố cục <strong>"Nhất thi nhất họa"</strong>.
+        </p>
+        <div class="art-tags" data-anim style="--d:3">
+          <span class="art-tag">🐉 Tứ linh (Long · Lân · Quy · Phụng)</span>
+          <span class="art-tag">🌸 Tứ quý (Tùng · Cúc · Trúc · Mai)</span>
+          <span class="art-tag">📜 Nhất thi nhất họa</span>
+          <span class="art-tag">✨ Khảm sành sứ màu</span>
+        </div>
+        <div class="glass" style="padding: 18px 20px;" data-anim style="--d:4">
+          <div style="font-size: 12px; letter-spacing: 0.14em; color: var(--gold-light); text-transform: uppercase; font-weight: 700;">Điểm độc đáo bậc nhất</div>
+          <p style="font-size: 14.5px; line-height: 1.6; color: var(--ivory-soft); margin-top: 6px;">
+            Mảnh sành sứ tráng men không phai màu dưới nắng mưa nhiệt đới — tạo hiệu ứng bắt sáng lấp lánh như ngọc và bền đẹp hàng trăm năm.
+          </p>
+        </div>
+      </div>
+      <div class="macro-mosaic">
+        <div class="photo-frame tilt-card" data-anim style="--d:2" onclick="openLightbox('assets/14_dragon_on_roof.jpg','Cận cảnh phù điêu Rồng đắp nổi khảm sành sứ màu trên mái cung điện Huế')">
+          <img src="assets/14_dragon_on_roof.jpg" alt="Rồng khảm sứ" />
+          <div class="photo-caption"><span>Phù điêu Rồng khảm sứ</span><span class="zoom-hint">🔍</span></div>
+        </div>
+        <div class="photo-frame tilt-card" data-anim style="--d:3" onclick="openLightbox('assets/10_porcelain_mosaic_roof.jpg','Kỹ thuật ghép mảnh sành sứ rực rỡ trên bờ mái cung đình')">
+          <img src="assets/10_porcelain_mosaic_roof.jpg" alt="Mái khảm sứ" />
+          <div class="photo-caption"><span>Khảm sứ bờ mái</span><span class="zoom-hint">🔍</span></div>
+        </div>
+        <div class="photo-frame tilt-card" data-anim style="--d:4" onclick="openLightbox('assets/11_thai_binh_lau_03.jpg','Hoa văn ô hộc Nhất thi nhất họa tại Thái Bình Lâu')">
+          <img src="assets/11_thai_binh_lau_03.jpg" alt="Thái Bình Lâu chi tiết" />
+          <div class="photo-caption"><span>Ô hộc Thái Bình Lâu</span><span class="zoom-hint">🔍</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: 3 MONUMENTS ==================== -->
+  <section class="slide" data-title="04 · Di Tích Tiêu Biểu Tại Cố Đô" data-note="Ba cụm công trình đại diện cho ba sắc thái đỉnh cao: Lăng Khải Định rực rỡ khảm sứ, Đại Nội uy nghiêm mái rồng, và hệ thống lăng tẩm – dân gian mộc mạc vữa vôi cổ.">
+    <div class="imperial-frame"></div>
+    <div style="text-align: center; display: flex; flex-direction: column; align-items: center;">
+      <div class="eyebrow" data-anim style="--d:0"><span class="dot"></span> 04 · Không gian di sản</div>
+      <h2 class="gold-text" style="font-size: clamp(36px, 4vw, 58px); margin-top: 10px;" data-anim style="--d:1">Di Tích Tiêu Biểu Tại Cố Đô</h2>
+    </div>
+    <div class="monuments-grid">
+      <article class="mon-card tilt-card" data-anim style="--d:2">
+        <div class="mon-img" onclick="openLightbox('assets/04_lang_khai_dinh_kham_sanh_su.jpg','Lăng Khải Định — Đỉnh cao nghệ thuật khảm sành sứ & thủy tinh màu triều Nguyễn')">
+          <img src="assets/04_lang_khai_dinh_kham_sanh_su.jpg" alt="Lăng Khải Định" />
+        </div>
+        <div class="mon-body">
+          <div class="mon-tag">Đỉnh cao khảm sành sứ</div>
+          <h3 class="mon-title">Lăng Khải Định</h3>
+          <p class="mon-desc">Đỉnh cao nghệ thuật nề đắp nổi và khảm sành sứ rực rỡ nhất triều Nguyễn, phủ kín từng bức phù điêu, trụ rồng và vòm trần.</p>
+        </div>
+      </article>
+      <article class="mon-card tilt-card" data-anim style="--d:3">
+        <div class="mon-img" onclick="openLightbox('assets/09_dien_kien_trung_05.jpg','Đại Nội Huế — Điện Thái Hòa, Kiến Trung, Thái Bình Lâu với mái rồng và ô hộc Nhất thi nhất họa')">
+          <img src="assets/09_dien_kien_trung_05.jpg" alt="Đại Nội Huế" />
+        </div>
+        <div class="mon-body">
+          <div class="mon-tag">Hoàng cung uy nghiêm</div>
+          <h3 class="mon-title">Đại Nội Huế</h3>
+          <p class="mon-desc">Điện Thái Hòa, Kiến Trung, Thái Bình Lâu nổi bật với bờ mái rồng chầu và hệ thống ô hộc "Nhất thi nhất họa".</p>
+        </div>
+      </article>
+      <article class="mon-card tilt-card" data-anim style="--d:4">
+        <div class="mon-img" onclick="openLightbox('assets/06_lang_tu_duc_co_do_hue.jpg','Lăng Tự Đức & kiến trúc dân gian Huế mang đậm dấu ấn vữa vôi cổ truyền')">
+          <img src="assets/06_lang_tu_duc_co_do_hue.jpg" alt="Lăng Tự Đức" />
+        </div>
+        <div class="mon-body">
+          <div class="mon-tag">Cổ kính &amp; hòa thiên nhiên</div>
+          <h3 class="mon-title">Lăng Tự Đức &amp; Dân Gian</h3>
+          <p class="mon-desc">Các lăng Gia Long, Minh Mạng, Tự Đức cùng đình chùa, phủ đệ mang đậm dấu ấn vữa vôi cổ thanh nhã.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: ANCIENT MORTAR ==================== -->
+  <section class="slide" data-title="05 · Bí Quyết Vữa Vôi Cổ" data-note="Bấm vào từng dòng nguyên liệu để nhấn mạnh vai trò đặc biệt của mật mía, giấy dó và nhựa bời lời trong công thức vữa cổ không xi-măng.">
+    <div class="imperial-frame"></div>
+    <div class="mortar-grid">
+      <div>
+        <div class="eyebrow" data-anim style="--d:0"><span class="dot"></span> 05 · Công thức bí truyền</div>
+        <h2 class="gold-text" style="font-size: clamp(36px, 4vw, 56px); margin-top: 10px;" data-anim style="--d:1">Bí Quyết Vữa Vôi Cổ</h2>
+        <div class="gold-rule"></div>
+        <div class="ing-list" data-anim style="--d:2">
+          <div class="ing-row selected" onclick="selectIng(this)">
+            <div class="ing-name">🪨 Vôi tôi ủ lâu năm</div>
+            <div class="ing-role">Kết dính nền, dẻo mịn tuyệt đối</div>
+            <div class="ing-bar"><span style="width:96%"></span></div>
+          </div>
+          <div class="ing-row" onclick="selectIng(this)">
+            <div class="ing-name">⏳ Cát sạch tuyển chọn</div>
+            <div class="ing-role">Tạo khung vững chắc, ít co ngót</div>
+            <div class="ing-bar"><span style="width:88%"></span></div>
+          </div>
+          <div class="ing-row" onclick="selectIng(this)">
+            <div class="ing-name">🍯 Mật mía tự nhiên</div>
+            <div class="ing-role">Tăng độ bám dính và độ dẻo dai</div>
+            <div class="ing-bar"><span style="width:92%"></span></div>
+          </div>
+          <div class="ing-row" onclick="selectIng(this)">
+            <div class="ing-name">📜 Giấy dó nghiền nhỏ</div>
+            <div class="ing-role">Tạo sợi liên kết tự nhiên, chống nứt</div>
+            <div class="ing-bar"><span style="width:90%"></span></div>
+          </div>
+          <div class="ing-row" onclick="selectIng(this)">
+            <div class="ing-name">🌿 Nhựa bời lời / ô dước</div>
+            <div class="ing-role">Chậm đông kết giúp nghệ nhân tạo hình</div>
+            <div class="ing-bar"><span style="width:85%"></span></div>
+          </div>
+          <div class="ing-row" onclick="selectIng(this)">
+            <div class="ing-name">💎 Mảnh sành sứ màu</div>
+            <div class="ing-role">Khảm sắc màu rực rỡ, bền trăm năm</div>
+            <div class="ing-bar"><span style="width:100%"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="photo-frame tilt-card" style="height: clamp(360px, 68vh, 620px);" data-anim style="--d:3" onclick="openLightbox('assets/14_dragon_on_roof.jpg','Vữa vôi cổ kết hợp khảm sành sứ giúp chi tiết rồng sắc nét suốt hàng thế kỷ')">
+        <img src="assets/14_dragon_on_roof.jpg" alt="Chi tiết rồng vữa vôi cổ" />
+        <div class="photo-caption">
+          <span>Bền chắc như đá sau hàng thế kỷ</span>
+          <span class="zoom-hint">🔍 Phóng to</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: 5-STEP PROCESS ==================== -->
+  <section class="slide" data-title="06 · Quy Trình Chế Tác 5 Bước" data-note="Bấm lần lượt từ Bước 1 đến Bước 5 để dẫn dắt khán giả theo đúng trình tự thủ công của nghệ nhân Huế.">
+    <div class="slide-bg"><img src="assets/12_lang_minh_mang_03.jpg" alt="Lăng Minh Mạng" /></div>
+    <div class="imperial-frame"></div>
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px;">
+      <div>
+        <div class="eyebrow" data-anim style="--d:0"><span class="dot"></span> 06 · Kỹ nghệ thủ công</div>
+        <h2 class="gold-text" style="font-size: clamp(36px, 4vw, 58px); margin-top: 10px;" data-anim style="--d:1">Quy Trình Chế Tác 5 Bước</h2>
+      </div>
+      <span style="font-size:13px; color:var(--jade-glow); opacity:0.9;" data-anim style="--d:1">💡 Bấm vào từng bước để xem điểm tinh hoa</span>
+    </div>
+
+    <div class="steps-track">
+      <div class="step-card active-step" onclick="setStep(0)" data-anim style="--d:1">
+        <div class="step-num">01</div>
+        <div class="step-title">Pha Vữa</div>
+        <div class="step-desc">Ủ vôi lâu năm, trộn cát sạch, mật mía, giấy dó &amp; nhựa bời lời.</div>
+      </div>
+      <div class="step-card" onclick="setStep(1)" data-anim style="--d:2">
+        <div class="step-num">02</div>
+        <div class="step-title">Tạo Cốt</div>
+        <div class="step-desc">Dựng cốt gạch vững chắc, tô lớp nền tạo độ bám chặt.</div>
+      </div>
+      <div class="step-card" onclick="setStep(2)" data-anim style="--d:3">
+        <div class="step-num">03</div>
+        <div class="step-title">Đắp Nổi</div>
+        <div class="step-desc">Đắp nổi phù điêu trực tiếp bằng tay &amp; bay khi vữa còn ẩm.</div>
+      </div>
+      <div class="step-card" onclick="setStep(3)" data-anim style="--d:4">
+        <div class="step-num">04</div>
+        <div class="step-title">Khảm Sứ</div>
+        <div class="step-desc">Cắt mài mảnh sành sứ theo hình uốn lượn, ấn sâu tạo hoa văn.</div>
+      </div>
+      <div class="step-card" onclick="setStep(4)" data-anim style="--d:5">
+        <div class="step-num">05</div>
+        <div class="step-title">Hoàn Thiện</div>
+        <div class="step-desc">Dưỡng ẩm tự nhiên để vữa hóa đá chậm, bền đẹp hàng trăm năm.</div>
+      </div>
+    </div>
+
+    <div class="step-detail-panel" id="step-detail" data-anim style="--d:5">
+      <div>
+        <div style="font-size:12px; letter-spacing:0.15em; color:var(--gold-light); text-transform:uppercase; font-weight:700;" id="sd-tag">BƯỚC 01 · PHA VỮA CỔ TRUYỀN</div>
+        <div style="font-size:16px; color:var(--ivory); margin-top:4px; line-height:1.55;" id="sd-body">
+          Vôi tôi được ủ nhiều tháng đến nhiều năm để hết tính nóng, giã nhuyễn cùng giấy dó và mật mía tạo hỗn hợp dẻo mịn, không nứt chân chim.
+        </div>
+      </div>
+      <div class="seal-badge" style="white-space:nowrap;" id="sd-badge">KHỞI NỀN</div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: CONSERVATION ==================== -->
+  <section class="slide" data-title="07 · Bảo Tồn & Hồi Sinh Di Sản" data-note="Trước khi chuyển sang Slide 10 chiếu video, nhấn mạnh sự hồi sinh của kỹ thuật vữa vôi cổ trong trùng tu Điện Thái Hòa và Điện Kiến Trung.">
+    <div class="imperial-frame"></div>
+    <div class="grid-2">
+      <div>
+        <div class="eyebrow" data-anim style="--d:0"><span class="dot"></span> 07 · Tiếp nối di sản</div>
+        <h2 class="gold-text" style="font-size: clamp(38px, 4.2vw, 62px); margin-top: 12px;" data-anim style="--d:1">Bảo Tồn &amp; Hồi Sinh</h2>
+        <div class="gold-rule"></div>
+        <p class="lead" data-anim style="--d:2">
+          Kỹ thuật vữa vôi cổ đang hồi sinh mạnh mẽ qua các đại công trình trùng tu <strong style="color:var(--gold-light)">Điện Thái Hòa</strong>, <strong style="color:var(--gold-light)">Điện Kiến Trung</strong> cùng thế hệ nghệ nhân tâm huyết giữ lửa nghề.
+        </p>
+        <div class="glass" style="padding: 18px 22px; margin-top: 22px; display:flex; align-items:center; justify-content:space-between; gap:16px;" data-anim style="--d:3">
+          <div>
+            <div style="font-size:12px; letter-spacing:0.14em; color:var(--jade-glow); text-transform:uppercase; font-weight:600;">Trải nghiệm trực quan</div>
+            <div style="font-size:16px; font-weight:600; margin-top:4px;">Phim ngắn giới thiệu Nghề Nề Đắp Nổi Xứ Huế</div>
+          </div>
+          <button class="s1-cta" style="margin:0; padding:12px 22px; font-size:14px;" onclick="go(9)">▶ XEM VIDEO</button>
+        </div>
+      </div>
+      <div style="display:grid; gap:16px;">
+        <div class="photo-frame tilt-card" style="height: 44vh;" data-anim style="--d:2" onclick="openLightbox('assets/04_lang_khai_dinh_kham_sanh_su.jpg','Không gian nội thất khảm sành sứ rực rỡ tại Lăng Khải Định')">
+          <img src="assets/04_lang_khai_dinh_kham_sanh_su.jpg" alt="Nội thất Lăng Khải Định" />
+          <div class="photo-caption"><span>Tuyệt tác khảm sứ Lăng Khải Định</span><span class="zoom-hint">🔍 Phóng to</span></div>
+        </div>
+        <div class="photo-frame tilt-card" style="height: 26vh;" data-anim style="--d:3" onclick="openLightbox('assets/13_lang_minh_mang_11.jpg','Công tác bảo tồn kiến trúc cổ tại Lăng Minh Mạng')">
+          <img src="assets/13_lang_minh_mang_11.jpg" alt="Lăng Minh Mạng" />
+          <div class="photo-caption"><span>Di sản kiến trúc Lăng Minh Mạng</span><span class="zoom-hint">🔍 Phóng to</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: CINEMA VIDEO ==================== -->
+  <section class="slide" data-title="Video Giới Thiệu Trực Quan" data-note="Bấm Play để phát video giới thiệu chất lượng cao. Video sẽ tự động tạm dừng khi bạn chuyển sang slide khác.">
+    <div class="imperial-frame"></div>
+    <div class="cinema-shell">
+      <div class="eyebrow" data-anim style="--d:0"><span class="dot"></span> Trình chiếu phim ngắn · 16:9 HD</div>
+      <h2 class="gold-text" style="font-size: clamp(28px, 3vw, 44px);" data-anim style="--d:1">Video Giới Thiệu: Nghề Nề Đắp Nổi Xứ Huế</h2>
+      <div class="video-frame" data-anim style="--d:2">
+        <video id="hue-video" controls preload="metadata" poster="assets/01_dien_thai_hoa_hue.jpg">
+          <source src="assets/video_gioi_thieu.mp4" type="video/mp4" />
+          Trình duyệt của bạn không hỗ trợ phát video HTML5.
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 11: THANK YOU ==================== -->
+  <section class="slide" data-title="Cảm Ơn & Nguồn Tham Khảo" data-note="Cảm ơn quý thầy cô và các bạn đã lắng nghe. Mở phần hỏi đáp (Q&A) hoặc bấm Xem lại từ đầu.">
+    <div class="slide-bg"><img src="assets/05_lang_khai_dinh_ngoai_that.jpg" alt="Lăng Khải Định ngoại thất" /></div>
+    <div class="imperial-frame"></div>
+    <div class="s1-wrap">
+      <div class="seal-badge" data-anim style="--d:0">TRÂN TRỌNG CẢM ƠN</div>
+      <h1 class="s1-title gold-text" style="font-size: clamp(46px, 6vw, 92px);" data-anim style="--d:1">Cảm Ơn Đã Lắng Nghe!</h1>
+      <div class="gold-rule" style="margin: 8px auto 12px;"></div>
+      <p class="lead" style="max-width: 760px;" data-anim style="--d:2">
+        Nghề nề đắp nổi — linh hồn thẩm mỹ của kiến trúc Cố đô Huế.<br/>
+        Trân trọng cảm ơn quý thầy cô và các bạn đã theo dõi buổi thuyết trình!
+      </p>
+      <div class="glass" style="padding: 12px 24px; margin-top: 8px; font-size: 13px; color: var(--ivory-soft);" data-anim style="--d:3">
+        <strong style="color:var(--gold-light)">Nguồn tham khảo:</strong> Cục Di sản Văn hóa · Khám phá Huế · TRT · VTV · Wikimedia Commons
+      </div>
+      <button class="s1-cta" style="margin-top: 16px;" onclick="go(0)" data-anim style="--d:4">↺ Xem lại từ đầu</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- PRESENTER HUD -->
+<nav class="hud" aria-label="Điều khiển trình chiếu">
+  <button class="hud-btn" onclick="prev()" title="Slide trước (←)">←</button>
+  <span class="hud-counter" id="counter">01 / 11</span>
+  <button class="hud-btn" onclick="next()" title="Slide tiếp (→ / Space)">→</button>
+  <div class="hud-sep"></div>
+  <button class="hud-btn hud-hide-sm" id="btn-mode" onclick="cycleTransition()" title="Đổi hiệu ứng chuyển cảnh">✨ Morph 3D</button>
+  <button class="hud-btn" id="btn-grid" onclick="toggleGrid()" title="Danh sách slide (G)">▦ <span class="hud-hide-sm">Tổng quan</span></button>
+  <button class="hud-btn" id="btn-notes" onclick="toggleNotes()" title="Ghi chú thuyết trình (N)">📝 <span class="hud-hide-sm">Ghi chú</span></button>
+  <button class="hud-btn hud-hide-sm" id="btn-laser" onclick="toggleLaser()" title="Con trỏ Laser (L)">🔴 Laser</button>
+  <div class="hud-sep hud-hide-sm"></div>
+  <button class="hud-btn hud-hide-sm" id="timer" onclick="resetTimer()" title="Bấm để đặt lại đồng hồ">00:00</button>
+  <button class="hud-btn" onclick="toggleFullscreen()" title="Toàn màn hình (F)">⛶</button>
+</nav>
+
+<!-- SPEAKER NOTES DRAWER -->
+<aside class="notes-drawer" id="notes-drawer">
+  <h4>Ghi chú thuyết trình · <span id="notes-slide">01 / 11</span></h4>
+  <p id="notes-text"></p>
+</aside>
+
+<!-- OVERVIEW GRID MODAL -->
+<div class="overlay-modal" id="grid-modal">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h2 class="gold-text" style="font-size:36px;">Tổng Quan 11 Slide</h2>
+    <button class="hud-btn on" onclick="toggleGrid()">✕ Đóng (Esc)</button>
+  </div>
+  <div class="grid-thumbs" id="grid-thumbs"></div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lb-img" src="" alt="" />
+  <div class="lb-cap" id="lb-cap"></div>
+  <div style="font-size:12px; opacity:0.65;">Bấm bất kỳ đâu hoặc nhấn Esc để đóng</div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  let idx = 0;
+
+  const progress = document.getElementById('progress');
+  const counter = document.getElementById('counter');
+  const notesDrawer = document.getElementById('notes-drawer');
+  const notesSlide = document.getElementById('notes-slide');
+  const notesText = document.getElementById('notes-text');
+  const gridModal = document.getElementById('grid-modal');
+  const gridThumbs = document.getElementById('grid-thumbs');
+  const videoEl = document.getElementById('hue-video');
+
+  const modes = [
+    { id: 'morph', label: '✨ Morph 3D' },
+    { id: 'silk', label: '🎋 Lụa Cố Đô' },
+    { id: 'cinema', label: '🎬 Điện Ảnh' }
+  ];
+  let modeIdx = 0;
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  function updateUI() {
+    slides.forEach((s, i) => {
+      s.classList.remove('active', 'prev');
+      if (i === idx) s.classList.add('active');
+      else if (i < idx) s.classList.add('prev');
+    });
+    const label = `${pad(idx + 1)} / ${pad(total)}`;
+    counter.textContent = label;
+    notesSlide.textContent = label;
+    notesText.textContent = slides[idx].dataset.note || '';
+    progress.style.width = `${((idx + 1) / total) * 100}%`;
+
+    // Auto-pause video when leaving slide 10
+    if (idx !== 9 && videoEl && !videoEl.paused) {
+      videoEl.pause();
+    }
+
+    // Animate stat counters on slide 3
+    if (idx === 2) animateCounters();
+
+    // Update grid highlight
+    document.querySelectorAll('.thumb-card').forEach((c, i) => {
+      c.classList.toggle('current', i === idx);
+    });
+  }
+
+  function go(n) {
+    idx = Math.max(0, Math.min(total - 1, n));
+    updateUI();
+  }
+  function next() { if (idx < total - 1) go(idx + 1); }
+  function prev() { if (idx > 0) go(idx - 1); }
+
+  function cycleTransition() {
+    modeIdx = (modeIdx + 1) % modes.length;
+    document.body.dataset.transition = modes[modeIdx].id;
+    document.getElementById('btn-mode').textContent = modes[modeIdx].label;
+  }
+
+  function toggleGrid() {
+    gridModal.classList.toggle('open');
+    document.getElementById('btn-grid').classList.toggle('on', gridModal.classList.contains('open'));
+  }
+
+  function toggleNotes() {
+    notesDrawer.classList.toggle('open');
+    document.getElementById('btn-notes').classList.toggle('on', notesDrawer.classList.contains('open'));
+  }
+
+  function toggleLaser() {
+    document.body.classList.toggle('laser-on');
+    document.getElementById('btn-laser').classList.toggle('on', document.body.classList.contains('laser-on'));
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  }
+
+  // Build Overview Grid
+  slides.forEach((s, i) => {
+    const card = document.createElement('div');
+    card.className = 'thumb-card' + (i === 0 ? ' current' : '');
+    card.innerHTML = `<div style="font-family:var(--font-display);font-size:26px;color:var(--gold-light);font-weight:700;">${pad(i+1)}</div>
+      <div style="font-size:15px;font-weight:600;margin-top:6px;">${s.dataset.title}</div>
+      <div style="font-size:12.5px;color:var(--ivory-soft);margin-top:6px;line-height:1.45;">${(s.dataset.note||'').slice(0,90)}…</div>`;
+    card.onclick = () => { go(i); toggleGrid(); };
+    gridThumbs.appendChild(card);
+  });
+
+  // Stat Counter Animation
+  function animateCounters() {
+    document.querySelectorAll('[data-count]').forEach(el => {
+      const target = +el.dataset.count;
+      const suffix = el.dataset.suffix || '';
+      const dur = 950;
+      const start = performance.now();
+      function tick(now) {
+        const t = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = Math.round(target * eased) + suffix;
+        if (t < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  // Interactive Mortar Ingredient Row
+  function selectIng(row) {
+    document.querySelectorAll('.ing-row').forEach(r => r.classList.remove('selected'));
+    row.classList.add('selected');
+  }
+
+  // Interactive 5-Step Process
+  const stepDetails = [
+    { tag: 'BƯỚC 01 · PHA VỮA CỔ TRUYỀN', badge: 'KHỞI NỀN', body: 'Vôi tôi được ủ nhiều tháng đến nhiều năm để hết tính nóng, giã nhuyễn cùng giấy dó và mật mía tạo hỗn hợp dẻo mịn, không nứt chân chim.' },
+    { tag: 'BƯỚC 02 · DỰNG CỐT VỮNG CHẮC', badge: 'KẾT CẤU', body: 'Nghệ nhân tạo khung gạch hoặc cốt thép/tre theo dáng khối rồng phượng, rồi tô lớp vữa nền để các lớp đắp nổi bám chặt qua nhiều thế kỷ.' },
+    { tag: 'BƯỚC 03 · ĐẮP NỔI TẠO HÌNH', badge: 'THỔI HỒN', body: 'Khi vữa còn độ ẩm chuẩn nhờ nhựa bời lời, nghệ nhân dùng bay nhỏ và đôi tay điêu luyện đắp từng vảy rồng, mây lượn, cánh hoa sắc nét.' },
+    { tag: 'BƯỚC 04 · KHẢM SÀNH SỨ MÀU', badge: 'TINH XẢO', body: 'Chén đĩa sứ nhiều màu được cắt, mài thủ công theo từng đường cong rồi ấn sâu vào vữa ẩm — tạo nên sắc thái rực rỡ bất chấp nắng mưa.' },
+    { tag: 'BƯỚC 05 · DƯỠNG ẨM HÓA ĐÁ', badge: 'BỀN TRĂM NĂM', body: 'Phù điêu được che mát, dưỡng ẩm tự nhiên giúp vữa vôi cacbonat hóa chậm, kết cứng gần như đá vôi và trường tồn cùng di sản Cố đô.' }
+  ];
+  function setStep(i) {
+    document.querySelectorAll('.step-card').forEach((c, k) => c.classList.toggle('active-step', k === i));
+    document.getElementById('sd-tag').textContent = stepDetails[i].tag;
+    document.getElementById('sd-body').textContent = stepDetails[i].body;
+    document.getElementById('sd-badge').textContent = stepDetails[i].badge;
+  }
+
+  // Lightbox
+  function openLightbox(src, cap) {
+    document.getElementById('lb-img').src = src;
+    document.getElementById('lb-cap').textContent = cap || '';
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+
+  // 3D Tilt Tracking
+  document.querySelectorAll('.tilt-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--mx', `${x * 100}%`);
+      card.style.setProperty('--my', `${y * 100}%`);
+      const rx = (0.5 - y) * 9;
+      const ry = (x - 0.5) * 9;
+      card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  });
+
+  // Keyboard Controls
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeLightbox(); gridModal.classList.remove('open'); return; }
+    if (document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && document.activeElement !== videoEl)) { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(total - 1);
+    else if (e.key.toLowerCase() === 'f') toggleFullscreen();
+    else if (e.key.toLowerCase() === 'g') toggleGrid();
+    else if (e.key.toLowerCase() === 'n') toggleNotes();
+    else if (e.key.toLowerCase() === 'l') toggleLaser();
+  });
+
+  // Touch Swipe
+  let sx = 0;
+  window.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  window.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx;
+    if (dx < -55) next();
+    else if (dx > 55) prev();
+  }, { passive: true });
+
+  // Laser Pointer Tracking
+  const laser = document.getElementById('laser');
+  window.addEventListener('mousemove', e => {
+    laser.style.left = e.clientX + 'px';
+    laser.style.top = e.clientY + 'px';
+  });
+
+  // Timer
+  let secs = 0;
+  setInterval(() => {
+    secs++;
+    document.getElementById('timer').textContent = `${pad(Math.floor(secs/60))}:${pad(secs%60)}`;
+  }, 1000);
+  function resetTimer() { secs = 0; document.getElementById('timer').textContent = '00:00'; }
+
+  // Ambient Golden Dust Particle Engine
+  (function initParticles() {
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let w, h, pts = [];
+    const mouse = { x: -999, y: -999 };
+    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      pts = Array.from({ length: 58 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.2 + 0.6,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: -Math.random() * 0.35 - 0.08,
+        a: Math.random() * 0.65 + 0.15,
+        gold: Math.random() > 0.32
+      }));
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function loop() {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of pts) {
+        p.x += p.vx; p.y += p.vy;
+        const dx = p.x - mouse.x, dy = p.y - mouse.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 110 && dist > 1) {
+          p.x += (dx / dist) * 0.7;
+          p.y += (dy / dist) * 0.7;
+        }
+        if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+        if (p.x < -10) p.x = w + 10;
+        if (p.x > w + 10) p.x = -10;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.gold
+          ? `rgba(246, 224, 154, ${p.a})`
+          : `rgba(56, 228, 206, ${p.a * 0.7})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+  })();
+
+  updateUI();
+</script>
+</body>
+</html>
